@@ -45,6 +45,43 @@ Body
 
 2) 회원가입에 성공할 경우
 201 상태코드와 "Login success!"메세지로 응답합니다.
+session에 user_id 값이 추가됩니다.
+
+### - 로그아웃
+
+#### **Request**
+
+POST /logout
+
+session에 로그인 기록이 있을 경우 로그아웃 됩니다.
+
+### - 계정정보 가져오기
+
+#### **Request**
+
+GET /userinfo
+
+session에 로그인 기록이 있을 경우 해당 user_id 데이터를 가져옵니다.
+
+#### **Response**
+
+응답은 다음과 같은 json형태입니다.
+
+```json
+{
+    "data": [
+        {
+            "user_id": "test7",
+            "user_password": "2222",
+            "user_address": "0x29955860fC9E5AD8f71575A6a234DCac46243e46",
+            "user_eth": "0",
+            "user_token": "0",
+            "created_at": "2022-08-22T10:44:39.000Z"
+        }
+    ],
+    "message": "ok"
+}
+```
 
 ### - 게시글 작성
 
