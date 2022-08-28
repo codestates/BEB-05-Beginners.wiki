@@ -100,7 +100,8 @@ Body
 
 응답은 다음과 같습니다.
 
-201 상태코드와 "success!" 메세지로 응답하고 게시글 정보를 데이터베이스에 저장합니다.
+1) 201 상태코드와 "success!" 메세지로 응답하고 게시글 정보를 데이터베이스에 저장합니다.
+2) 게시글을 작성한 유저에게 보상으로 10토큰을 지급합니다.
 
 ### - 모든 게시글 조회
 
@@ -160,3 +161,69 @@ Body
 응답은 다음과 같습니다.
 
 요청 받은 유저의 아이디와 게시글 제목에 해당하는 게시글을 데이터베이스에서 삭제합니다.
+
+### - 유저 정보 가져오기
+
+#### **Request**
+
+GET /userinfo
+
+#### **Response**
+
+응답은 다음과 같습니다.
+
+1) session에 user_id 값이 없을 경우 400 상태코드와 "not authorized"메세지로 응답합니다.
+2) session에 user_id 값이 있을 경우 해당 user_id의 정보를 가져옵니다.
+
+```json
+{
+    "data": [
+        {
+            "user_id": "codestates",
+            "user_password": "1234",
+            "user_address": "0x4a648c79Fad1FCa52CC66C37811c805a546284a0",
+            "user_privateKey": "사용자 지갑의 private key",
+            "user_eth": "2.99675424",
+            "user_token": "11",
+            "created_at": "2022-08-27T21:41:34.000Z"
+        }
+    ],
+    "message": "ok"
+}
+```
+
+### - ETH Faucet 받기
+
+#### **Request**
+
+POST /faucet
+
+Body
+|Parameter|Type|Description|Necessary|
+|---------|----|-----------|---------|
+|user_id|문자열|유저의 아이디|필수|
+
+#### **Response**
+
+응답은 다음과 같습니다.
+
+서버 계정에서 사용자 지갑으로 1eth를 보내고, "eth Faucet Success!" 메세지로 응답합니다.
+
+### - 토큰 전송하기
+
+#### **Request**
+
+POST /transfer
+
+Body
+|Parameter|Type|Description|Necessary|
+|---------|----|-----------|---------|
+|user_id|문자열|유저의 아이디|필수|
+|toAddress|문자열|토큰 전송할 지갑 주소|필수|
+|tokenAmount|문자열|전송할 토큰 양|필수|
+
+#### **Response**
+
+응답은 다음과 같습니다.
+
+토큰 전송을 완료한 후 201 상태코드와 "success!"메세지로 응답합니다.
